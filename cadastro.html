@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Cadastro de Equipamento</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <h1>Cadastro de Equipamento</h1>
+      <nav aria-label="Menu principal">
+        <ul class="nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="conteudo.html">Conteúdo</a></li>
+          <li><a href="dados.html">Dados</a></li>
+          <li><a href="cadastro.html">Cadastro</a></li>
+          <li><a href="relatorios.html">Relatórios</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <form id="equip-form" novalidate>
+      <fieldset>
+        <legend>Informações do equipamento</legend>
+
+        <label for="code">Código do equipamento *</label>
+        <input id="code" name="code" type="text" required pattern="^[A-Za-z0-9\-]+$" maxlength="20" />
+
+        <label for="name">Nome do equipamento *</label>
+        <input id="name" name="name" type="text" required minlength="3" maxlength="100" />
+
+        <label for="arrival">Data de chegada *</label>
+        <input id="arrival" name="arrival" type="date" required />
+
+        <label for="area">Área *</label>
+        <select id="area" name="area" required>
+          <option value="">-- selecione --</option>
+          <option>UTI</option>
+          <option>Centro Cirúrgico</option>
+          <option>Radiologia</option>
+          <option>Enfermaria</option>
+          <option>Laboratório</option>
+        </select>
+
+        <label for="lastMaintenance">Data da última manutenção</label>
+        <input id="lastMaintenance" name="lastMaintenance" type="date" />
+
+        <label for="interval">Intervalo de manutenção (dias) *</label>
+        <input id="interval" name="interval" type="number" required min="1" max="3650" value="180" />
+
+        <label for="nextMaintenance">Próxima manutenção *</label>
+        <input id="nextMaintenance" name="nextMaintenance" type="date" required readonly />
+
+        <fieldset class="status-group">
+          <legend>Status *</legend>
+          <label><input type="radio" name="status" value="Operacional" checked /> Operacional</label>
+          <label><input type="radio" name="status" value="Em manutenção" /> Em manutenção</label>
+          <label><input type="radio" name="status" value="Fora de uso" /> Fora de uso</label>
+        </fieldset>
+
+        <label for="responsible">Responsável</label>
+        <input id="responsible" name="responsible" type="text" maxlength="100" />
+
+        <label for="notes">Observações</label>
+        <textarea id="notes" name="notes" maxlength="500"></textarea>
+
+        <label for="file">Anexo (manual/foto) - opcional</label>
+        <input id="file" name="file" type="file" accept=".pdf,.jpg,.png" />
+        <p class="hint">Se preferir usar imagem da pasta assets, coloque o arquivo em assets/ e informe o nome no campo "Observações" ou substitua manualmente o src nas páginas.</p>
+
+        <div class="form-actions">
+          <button type="button" id="calcBtn" class="btn-outline">Calcular próxima manutenção</button>
+          <button type="submit" class="btn-primary">Enviar cadastro</button>
+        </div>
+      </fieldset>
+    </form>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <p>Campos com * são obrigatórios. O campo "Próxima manutenção" é calculado automaticamente.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sistema de Cadastro de Equipamentos Hospitalares</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/favicon.ico" />
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <div class="logo">
+        <h1><span class="brand-blue">Hosp</span>Equip</h1>
+        <p class="tagline">Controle e manutenção de equipamentos hospitalares</p>
+      </div>
+      <nav aria-label="Menu principal">
+        <ul class="nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="conteudo.html">Conteúdo</a></li>
+          <li><a href="dados.html">Dados</a></li>
+          <li><a href="cadastro.html">Cadastro</a></li>
+          <li><a href="relatorios.html">Relatórios</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h2>Bem-vindo ao sistema de inventário</h2>
+      <p>Este protótipo permite cadastrar equipamentos, acompanhar datas de manutenção e gerar relatórios simples.</p>
+      <p><strong>Funcionalidades:</strong> adicionar, remover, mover entre áreas, histórico de movimentações e exportação CSV.</p>
+      <a class="btn-primary" href="cadastro.html">Cadastrar novo equipamento</a>
+      <!-- Botão "Ver inventário" agora navega para dados.html -->
+      <a class="btn-outline" href="dados.html" style="border-radius:8px;">Ver inventário</a>
+    </section>
+
+    <section class="features">
+      <h3>Por que usar</h3>
+      <ul>
+        <li>Organização do inventário por área</li>
+        <li>Registro de movimentações entre áreas com data</li>
+        <li>Exportação simples para CSV</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <p>Referência: <a href="https://pt.wikipedia.org/wiki/Equipamento_médico" target="_blank" rel="noopener">Wikipédia - Equipamento médico</a></p>
+      <p>Projeto para avaliação — entregue via Moodle e hospedado no GitHub Pages.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

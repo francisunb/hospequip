@@ -1,0 +1,55 @@
+:root{
+  --white: #FFFFFF;
+  --gray-100: #F3F4F6;
+  --gray-400: #9CA3AF;
+  --blue-200: #60A5FA;
+  --blue-900: #1E3A8A;
+  --max-width: 1100px;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--gray-100);color:var(--blue-900);line-height:1.5}
+.container{max-width:var(--max-width);margin:0 auto;padding:1rem}
+
+.header-inner{display:flex;align-items:center;justify-content:space-between;padding:1rem 0}
+.logo h1{margin:0;font-size:1.4rem}
+.brand-blue{color:var(--blue-200)}
+.nav-list{list-style:none;margin:0;padding:0;display:flex;gap:1rem}
+.nav-list a{text-decoration:none;color:var(--blue-900);font-weight:600}
+
+.hero{background:var(--white);padding:1.5rem;border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,0.06);margin-bottom:1rem}
+.features{margin-top:1rem;background:var(--white);padding:1rem;border-radius:8px}
+
+.btn-primary{background:var(--blue-200);color:var(--white);padding:.6rem 1rem;border:none;border-radius:6px;text-decoration:none;cursor:pointer}
+.btn-outline{background:transparent;border:1px solid var(--blue-200);color:var(--blue-900);padding:.5rem .9rem;border-radius:6px;cursor:pointer}
+
+.inventory-table{width:100%;border-collapse:collapse;background:var(--white);margin-top:1rem}
+.inventory-table th, .inventory-table td{padding:.6rem .8rem;border:1px solid #e6e6e6;text-align:left}
+.inventory-table thead th{background:var(--blue-200);color:var(--white);font-weight:600}
+
+/* Estilo interno específico para tabela (exigido) */
+.inventory-table thead th{background:#60A5FA; color:#fff}
+
+/* Modal */
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.4);align-items:center;justify-content:center;padding:1rem}
+.modal[aria-hidden="false"]{display:flex}
+.modal-content{background:var(--white);padding:1rem;border-radius:8px;max-width:600px;width:100%;box-shadow:0 6px 18px rgba(0,0,0,0.12)}
+.modal-actions{display:flex;gap:.6rem;justify-content:flex-end;margin-top:1rem}
+
+footer{margin-top:2rem;padding:1rem 0;color:var(--gray-400)}
+.image-row{display:flex;gap:1rem}
+.image-row img{width:100%;max-width:300px;border-radius:6px;display:block}
+form fieldset{border:1px solid #e6e6e6;padding:1rem;border-radius:8px}
+form label{display:block;margin-top:.6rem;font-weight:600}
+form input[type="text"], form input[type="date"], form input[type="number"], form select, form textarea{width:100%;padding:.5rem;border:1px solid #d1d5db;border-radius:6px;margin-top:.25rem}
+.form-actions{display:flex;gap:.6rem;margin-top:1rem}
+.status-group{display:flex;gap:1rem;border:none;padding:0;margin-top:.5rem}
+.hint{color:var(--gray-400);font-size:.95rem}
+
+/* Responsividade simples */
+@media (max-width:800px){
+  .header-inner{flex-direction:column;gap:.6rem}
+  .image-row{flex-direction:column}
+  .nav-list{flex-wrap:wrap}
+}

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Relatórios</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <h1>Relatórios</h1>
+      <nav aria-label="Menu principal">
+        <ul class="nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="conteudo.html">Conteúdo</a></li>
+          <li><a href="dados.html">Dados</a></li>
+          <li><a href="cadastro.html">Cadastro</a></li>
+          <li><a href="relatorios.html">Relatórios</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section>
+      <h2>Filtrar inventário</h2>
+      <label for="filterArea">Área</label>
+      <select id="filterArea">
+        <option value="">Todas</option>
+        <option>UTI</option>
+        <option>Centro Cirúrgico</option>
+        <option>Radiologia</option>
+        <option>Enfermaria</option>
+        <option>Laboratório</option>
+      </select>
+
+      <label for="dueInDays">Próxima manutenção em até (dias)</label>
+      <input id="dueInDays" type="number" min="1" max="3650" />
+
+      <div class="report-actions">
+        <button id="applyFilter" class="btn-outline">Aplicar filtro</button>
+        <button id="exportCsv" class="btn-primary">Exportar CSV</button>
+      </div>
+
+      <div id="reportResult" class="report-result" aria-live="polite"></div>
+      <div id="reportSummary" class="report-summary"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <p>Exportação gera um arquivo CSV com os registros filtrados.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

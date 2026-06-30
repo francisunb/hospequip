@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Dados - Inventário</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <h1>Inventário de Equipamentos</h1>
+      <nav aria-label="Menu principal">
+        <ul class="nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="conteudo.html">Conteúdo</a></li>
+          <li><a href="dados.html">Dados</a></li>
+          <li><a href="cadastro.html">Cadastro</a></li>
+          <li><a href="relatorios.html">Relatórios</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section>
+      <h2>Lista de equipamentos</h2>
+      <table id="inventory-table" class="inventory-table" aria-describedby="table-desc">
+        <caption id="table-desc">Tabela com inventário de equipamentos e datas de manutenção</caption>
+        <thead>
+          <tr>
+            <th>Código</th>
+            <th>Nome</th>
+            <th>Área</th>
+            <th>Data Chegada</th>
+            <th>Última Manutenção</th>
+            <th>Próxima Manutenção</th>
+            <th>Intervalo (dias)</th>
+            <th>Status</th>
+            <th>Última Mov.</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Linhas serão inseridas dinamicamente via script.js -->
+        </tbody>
+      </table>
+      <p class="hint">Use a página de <a href="cadastro.html">Cadastro</a> para adicionar equipamentos. Use "Mover" para transferir entre áreas e registrar histórico.</p>
+    </section>
+  </main>
+
+  <!-- Modal mover equipamento -->
+  <div id="moveModal" class="modal" aria-hidden="true">
+    <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="moveTitle">
+      <h3 id="moveTitle">Mover equipamento</h3>
+      <form id="moveForm">
+        <input type="hidden" id="moveCode" />
+        <label for="moveArea">Nova área</label>
+        <select id="moveArea" required>
+          <option value="">-- selecione --</option>
+          <option>UTI</option>
+          <option>Centro Cirúrgico</option>
+          <option>Radiologia</option>
+          <option>Enfermaria</option>
+          <option>Laboratório</option>
+        </select>
+        <label for="moveDate">Data da mudança</label>
+        <input id="moveDate" type="date" required />
+        <label for="moveNote">Observação</label>
+        <textarea id="moveNote" maxlength="300"></textarea>
+        <div class="modal-actions">
+          <button type="button" class="btn-outline" onclick="closeMoveModal()">Cancelar</button>
+          <button type="submit" class="btn-primary">Confirmar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal histórico -->
+  <div id="historyModal" class="modal" aria-hidden="true">
+    <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="historyTitle">
+      <h3 id="historyTitle">Histórico de áreas</h3>
+      <div id="historyContent"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn-primary" onclick="closeHistoryModal()">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container footer-inner">
+      <p>Dados armazenados localmente no navegador (localStorage).</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
